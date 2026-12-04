@@ -1,0 +1,85 @@
+﻿<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/reservaciones"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ esEdicion() ? 'Editar reservación' : 'Nueva reservación' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    @if (cargando()) {
+      <div class="app-state">
+        <ion-spinner></ion-spinner>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <ion-item class="app-field" lines="none">
+          <ion-select
+            label="Cliente"
+            labelPlacement="stacked"
+            fill="outline"
+            placeholder="Elige un cliente"
+            formControlName="cliente_id"
+          >
+            @for (cliente of clientesOpciones(); track cliente.id) {
+              <ion-select-option [value]="cliente.id">{{ cliente.nombre }} {{ cliente.apellido }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        <app-field-error [control]="form.controls.cliente_id" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-input label="Fecha de reservación" labelPlacement="stacked" fill="outline" type="date" formControlName="fecha_reservacion"></ion-input>
+        </ion-item>
+        <app-field-error [control]="form.controls.fecha_reservacion" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-input label="Fecha del evento" labelPlacement="stacked" fill="outline" type="date" formControlName="fecha_evento"></ion-input>
+        </ion-item>
+        <app-field-error [control]="form.controls.fecha_evento" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-input label="Hora de inicio" labelPlacement="stacked" fill="outline" type="time" formControlName="hora_inicio"></ion-input>
+        </ion-item>
+        <app-field-error [control]="form.controls.hora_inicio" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-input label="Hora de fin" labelPlacement="stacked" fill="outline" type="time" formControlName="hora_fin"></ion-input>
+        </ion-item>
+        <app-field-error [control]="form.controls.hora_fin" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-select label="Estado" labelPlacement="stacked" fill="outline" formControlName="estado">
+            <ion-select-option value="pendiente">Pendiente</ion-select-option>
+            <ion-select-option value="confirmada">Confirmada</ion-select-option>
+            <ion-select-option value="cancelada">Cancelada</ion-select-option>
+            <ion-select-option value="finalizada">Finalizada</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <app-field-error [control]="form.controls.estado" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-textarea
+            label="Observaciones (opcional)"
+            labelPlacement="stacked"
+            fill="outline"
+            formControlName="observaciones"
+            [autoGrow]="true"
+            rows="3"
+          ></ion-textarea>
+        </ion-item>
+        <app-field-error [control]="form.controls.observaciones" />
+
+        @if (errorGeneral(); as mensaje) {
+          <p class="app-form-error">{{ mensaje }}</p>
+        }
+
+        <ion-button type="submit" expand="block" class="ion-margin-top" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando...' : 'Guardar' }}
+        </ion-button>
+      </form>
+    }
+  </div>
+</ion-content>

@@ -1,0 +1,118 @@
+// Tema de la aplicación. Todo el aspecto sale de las variables de este archivo.
+// El tema sigue al sistema operativo: los valores de abajo son el modo claro y el bloque
+// @media (prefers-color-scheme: dark) del final redefine los que cambian en modo oscuro.
+
+:root {
+  color-scheme: light dark;
+
+  --app-accent: #4f46e5;
+  --app-accent-strong: #4338ca;
+  --app-accent-text: #4f46e5;
+  --app-accent-soft: #eef2ff;
+  --app-on-accent: #ffffff;
+  --app-bg: #ffffff;
+  --app-surface: #ffffff;
+  --app-text: #1b2333;
+  --app-text-muted: #667085;
+  --app-text-disabled: #6b7280;
+  --app-border: #e1e5ee;
+  --app-danger: #d92d20;
+  --app-success: #12805c;
+  --app-shadow: 0 2px 10px rgba(27, 35, 51, 0.08);
+  --app-fab-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+
+  --app-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --app-font-size: 1rem;
+  --app-font-size-small: 0.875rem;
+  --app-font-size-title: 1.25rem;
+
+  --app-space-1: 4px;
+  --app-space-2: 8px;
+  --app-space-3: 16px;
+  --app-space-4: 24px;
+  --app-radius: 16px;
+  --app-radius-field: 12px;
+  --app-radius-pill: 999px;
+  --app-content-max-width: 640px;
+
+  --ion-font-family: var(--app-font);
+  --ion-background-color: var(--app-bg);
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-text-color: var(--app-text);
+  --ion-text-color-rgb: 27, 35, 51;
+  --ion-border-color: var(--app-border);
+  --ion-item-background: var(--app-surface);
+  --ion-toolbar-background: var(--app-accent);
+  --ion-toolbar-color: var(--app-on-accent);
+
+  --ion-color-primary: #4f46e5;
+  --ion-color-primary-rgb: 79, 70, 229;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #463ecc;
+  --ion-color-primary-tint: #6159e9;
+
+  --ion-color-danger: #d92d20;
+  --ion-color-danger-rgb: 217, 45, 32;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #bf281c;
+  --ion-color-danger-tint: #dd4236;
+
+  --ion-color-success: #12805c;
+  --ion-color-success-rgb: 18, 128, 92;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #107150;
+  --ion-color-success-tint: #2a8d6c;
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  :root.md,
+  :root.ios {
+    --app-accent-strong: #4338ca;
+    --app-accent-text: #a5b4fc;
+    --app-accent-soft: #272a52;
+    --app-bg: #121212;
+    --app-surface: #1e1e1e;
+    --app-text: #f1f3f5;
+    --app-text-muted: #aab2bd;
+    --app-text-disabled: #8b94a1;
+    --app-border: #343a46;
+    --app-danger: #f87171;
+    --app-success: #34d399;
+    --app-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    --app-fab-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+
+    --ion-background-color: var(--app-bg);
+    --ion-background-color-rgb: 18, 18, 18;
+    --ion-text-color: var(--app-text);
+    --ion-text-color-rgb: 241, 243, 245;
+    --ion-item-background: var(--app-surface);
+    --ion-toolbar-background: var(--app-accent);
+    --ion-toolbar-color: var(--app-on-accent);
+
+    --ion-color-primary: #818cf8;
+    --ion-color-primary-rgb: 129, 140, 248;
+    --ion-color-primary-contrast: #000000;
+    --ion-color-primary-contrast-rgb: 0, 0, 0;
+    --ion-color-primary-shade: #7280db;
+    --ion-color-primary-tint: #8f99f9;
+
+    --ion-color-danger: #f87171;
+    --ion-color-danger-rgb: 248, 113, 113;
+    --ion-color-danger-contrast: #000000;
+    --ion-color-danger-contrast-rgb: 0, 0, 0;
+    --ion-color-danger-shade: #da6565;
+    --ion-color-danger-tint: #f98080;
+
+    --ion-color-success: #34d399;
+    --ion-color-success-rgb: 52, 211, 153;
+    --ion-color-success-contrast: #000000;
+    --ion-color-success-contrast-rgb: 0, 0, 0;
+    --ion-color-success-shade: #2ebb87;
+    --ion-color-success-tint: #48d9a4;
+  }
+}

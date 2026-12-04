@@ -1,0 +1,102 @@
+﻿<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/reservaciones"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Salones de la reservación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    @if (cargando()) {
+      <div class="app-state">
+        <ion-spinner></ion-spinner>
+      </div>
+    } @else if (reservacion(); as r) {
+      <div class="app-state">
+        <h2>{{ r.cliente?.nombre }} {{ r.cliente?.apellido }}</h2>
+        <p>
+          Evento {{ r.fecha_evento }} · {{ r.hora_inicio.slice(0, 5) }} a {{ r.hora_fin.slice(0, 5) }}
+        </p>
+      </div>
+
+      <h2 class="ion-padding-top">Salones asignados</h2>
+      @if (asignados().length === 0) {
+        <p class="app-state">Esta reservación todavía no tiene salones.</p>
+      }
+      <ion-list class="app-list">
+        @for (salon of asignados(); track salon.id) {
+          <ion-item class="app-card" lines="none">
+            <ion-label class="ion-text-wrap">
+              <h2>{{ salon.nombre_salon }}</h2>
+              <p>Capacidad {{ salon.capacidad }} · {{ salon.cantidad_horas }} h × $ {{ salon.precio }}</p>
+              <span class="app-chip">Subtotal $ {{ dinero(subtotalNumero(salon)) }}</span>
+            </ion-label>
+            <ion-button
+              slot="end"
+              fill="clear"
+              color="danger"
+              aria-label="Quitar salón"
+              (click)="confirmarQuitar(salon)"
+            >
+              <ion-icon slot="icon-only" name="trash"></ion-icon>
+            </ion-button>
+          </ion-item>
+        }
+      </ion-list>
+      @if (asignados().length > 0) {
+        <p class="app-state"><strong>Total: $ {{ dinero(total()) }}</strong></p>
+      }
+
+      <h2 class="ion-padding-top">Agregar salón</h2>
+      @if (opciones().length === 0) {
+        <p class="app-state">No hay más salones para agregar.</p>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="agregar()" novalidate>
+          <ion-item class="app-field" lines="none">
+            <ion-select
+              label="Salón"
+              labelPlacement="stacked"
+              fill="outline"
+              placeholder="Elige un salón"
+              formControlName="salon_id"
+            >
+              @for (salon of opciones(); track salon.id) {
+                <ion-select-option [value]="salon.id">{{ salon.nombre_salon }} ({{ salon.capacidad }} personas)</ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+          <app-field-error [control]="form.controls.salon_id" />
+
+          <ion-item class="app-field" lines="none">
+            <ion-input label="Precio" labelPlacement="stacked" fill="outline" type="number" inputmode="decimal" step="0.01" formControlName="precio"></ion-input>
+          </ion-item>
+          <app-field-error [control]="form.controls.precio" />
+
+          <ion-item class="app-field" lines="none">
+            <ion-input label="Cantidad de horas" labelPlacement="stacked" fill="outline" type="number" inputmode="numeric" formControlName="cantidad_horas"></ion-input>
+          </ion-item>
+          <app-field-error [control]="form.controls.cantidad_horas" />
+
+          @if (errorGeneral(); as mensaje) {
+            <p class="app-form-error">{{ mensaje }}</p>
+          }
+
+          <ion-button type="submit" expand="block" class="ion-margin-top" [disabled]="guardando()">
+            {{ guardando() ? 'Guardando...' : 'Agregar salón' }}
+          </ion-button>
+        </form>
+      }
+
+      <ion-button routerLink="/reservaciones" expand="block" fill="outline" class="ion-margin-top">
+        Terminar
+      </ion-button>
+    } @else if (errorGeneral(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+        <ion-button routerLink="/reservaciones">Volver al listado</ion-button>
+      </div>
+    }
+  </div>
+</ion-content>

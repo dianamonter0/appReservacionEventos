@@ -1,0 +1,57 @@
+﻿<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/salones"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ esEdicion() ? 'Editar salón' : 'Nuevo salón' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    @if (cargando()) {
+      <div class="app-state">
+        <ion-spinner></ion-spinner>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <ion-item class="app-field" lines="none">
+          <ion-input label="Nombre del salón" labelPlacement="stacked" fill="outline" formControlName="nombre_salon"></ion-input>
+        </ion-item>
+        <app-field-error [control]="form.controls.nombre_salon" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-input label="Capacidad" labelPlacement="stacked" fill="outline" type="number" inputmode="numeric" formControlName="capacidad"></ion-input>
+        </ion-item>
+        <app-field-error [control]="form.controls.capacidad" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-input label="Ubicación" labelPlacement="stacked" fill="outline" formControlName="ubicacion"></ion-input>
+        </ion-item>
+        <app-field-error [control]="form.controls.ubicacion" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-input label="Precio base" labelPlacement="stacked" fill="outline" type="number" inputmode="decimal" step="0.01" formControlName="precio_base"></ion-input>
+        </ion-item>
+        <app-field-error [control]="form.controls.precio_base" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-select label="Estado" labelPlacement="stacked" fill="outline" formControlName="estado">
+            <ion-select-option value="disponible">Disponible</ion-select-option>
+            <ion-select-option value="ocupado">Ocupado</ion-select-option>
+            <ion-select-option value="mantenimiento">En mantenimiento</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <app-field-error [control]="form.controls.estado" />
+
+        @if (errorGeneral(); as mensaje) {
+          <p class="app-form-error">{{ mensaje }}</p>
+        }
+
+        <ion-button type="submit" expand="block" class="ion-margin-top" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando...' : 'Guardar' }}
+        </ion-button>
+      </form>
+    }
+  </div>
+</ion-content>
